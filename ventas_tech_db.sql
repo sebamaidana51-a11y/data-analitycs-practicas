@@ -1,8 +1,10 @@
-﻿-- SQL Server | TechStore | Pre entrega 3 Script SQL para esquema normalizado y datos iniciales
+-- SQL Server | TechStore | Pre entrega 3 Script SQL para esquema normalizado y datos iniciales
 -- Ejecutar el script completo en SSMS con permisos para crear la base
 -- si no existe y para recrear las cuatro tablas del ejercicio.
 
+CREATE DATABASE Ventas_Tech_DB;
 
+USE Ventas_Tech_DB;
 
 -- === SECCIÓN 1: DROP ===
 -- Se eliminan primero las tablas que contienen claves foráneas.
@@ -16,7 +18,7 @@ DROP TABLE IF EXISTS dbo.categorias;
 CREATE TABLE categorias (
     id_categoria INT NOT NULL primary key,
     nombre_categoria VARCHAR(50) NOT NULL,
-    descripcion VARCHAR(200) NULL,
+    descripcion VARCHAR(200) NULL
 );
 
 -- Ver tabla
@@ -27,7 +29,7 @@ CREATE TABLE clientes (
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(100) unique,
     ciudad VARCHAR(50) NULL,
-    fecha_registro DATE NOT NULL,
+    fecha_registro DATE NOT NULL
 );
 
 -- Ver tabla
@@ -39,7 +41,7 @@ CREATE TABLE productos (
     id_categoria INT NOT NULL foreign key references categorias(id_categoria),
     precio DECIMAL(10,2) NOT NULL,
     stock INT NULL CONSTRAINT DF_productos_stock DEFAULT (0),
-    activo BIT NULL CONSTRAINT DF_productos_activo DEFAULT (1),
+    activo BIT NULL CONSTRAINT DF_productos_activo DEFAULT (1)
 );
 
 -- Ver tabla
@@ -51,7 +53,7 @@ CREATE TABLE ventas (
     id_producto INT NOT NULL foreign key references productos(id_producto),
     cantidad INT NOT NULL,
     precio_unitario DECIMAL(10,2) NOT NULL,
-    fecha_venta DATE NOT NULL,
+    fecha_venta DATE NOT NULL
 );
 
 -- Ver tabla
